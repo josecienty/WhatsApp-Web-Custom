@@ -110,9 +110,10 @@
     updateBadge(target);
   }
 
-  function applyClass(selector, cls) {
-    const found = new Set(document.querySelectorAll(selector));
-    for (const el of document.querySelectorAll(`.${cls}`)) {
+  // Solo cambia las clases que faltan o sobran. Busca dentro de "root" para ir más rápido.
+  function applyClass(selector, cls, root = document, extra = []) {
+    const found = new Set([...root.querySelectorAll(selector), ...extra]);
+    for (const el of root.querySelectorAll(`.${cls}`)) {
       if (!found.has(el)) el.classList.remove(cls);
     }
     for (const el of found) {
@@ -120,9 +121,26 @@
     }
   }
 
+  // Columna de la lista: el ancestro de #pane-side que es hijo directo del diseño
+  // (el que también contiene #main). No depende de las clases de WhatsApp.
+  function findListColumn() {
+    const pane = document.getElementById("pane-side");
+    const main = document.getElementById("main");
+    if (!pane || !main) return null;
+    let node = pane;
+    while (node.parentElement && !node.parentElement.contains(main)) {
+      node = node.parentElement;
+    }
+    return node.parentElement?.contains(main) ? node : null;
+  }
+
   function markPage() {
-    applyClass(PANEL_SELECTOR, CLS_PANEL);
-    applyClass(EXTRA_SELECTOR, CLS_EXTRA);
+    const app = document.getElementById("app") ?? document.body;
+    // La columna de la lista va en la misma pasada. Si se marcara aparte, las dos
+    // partes se quitarían y pondrían la clase en cada cambio (parpadeo).
+    const column = findListColumn();
+    applyClass(PANEL_SELECTOR, CLS_PANEL, app, column ? [column] : []);
+    applyClass(EXTRA_SELECTOR, CLS_EXTRA, app);
     const main = document.getElementById("main");
     if (main && !main.classList.contains(CLS_MAIN)) main.classList.add(CLS_MAIN);
   }

@@ -31,7 +31,7 @@ Extensión para Firefox que cambia la interfaz de WhatsApp Web. Cada función es
 | Desenfocar conversaciones | Borra la vista de los chats hasta que pasas el cursor encima. |
 | Ocultar menús extra | Oculta los botones de Estados, Canales, Comunidades y Meta AI en la barra izquierda. |
 | Ocultar conversaciones | Agrega un botón para ocultar toda la lista de chats. En móvil, agrega una flecha para volver a la lista. |
-| Ocultar ciertos chats | Agrega un botón **Ocultar** a cada chat. Un chat oculto se ve más claro y pide una contraseña para abrirlo. |
+| Ocultar ciertos chats | Agrega **Ocultar chat** al menú de cada chat. Un chat oculto tiene la foto con blur y el texto oculto, y pide una contraseña para abrirlo. |
 
 ---
 
@@ -132,12 +132,14 @@ Las clases de WhatsApp que usa este módulo están fijas en `src/content/modules
 
 **Id interno:** `private-chats`
 
-Agrega en cada fila de la lista un botón **Ocultar** (arriba a la derecha). Al pulsarlo:
+Agrega la opción **Ocultar chat** dentro del menú de cada chat (el menú que abre la flecha ˅ de cada chat). Al pulsarla:
 
-- El chat se marca como oculto. Se ve con opacidad reducida (más claro).
-- El botón cambia a **Mostrar**. Pulsarlo quita la marca.
+- Pide la contraseña como confirmación. Si es correcta, el chat se marca como oculto.
+- En un chat oculto, la foto se ve con blur, el texto queda invisible y, si el nombre es un número, solo se ve una parte.
+- En el menú, la opción cambia a **Mostrar chat**. Pulsarla quita la marca.
 - Al abrir un chat oculto, aparece un cuadro **Chat protegido** que pide la contraseña.
 - Si la contraseña es correcta, el chat se abre. Si no, el cuadro muestra **Contraseña incorrecta**.
+- Si no hay contraseña guardada, no deja ocultar. Primero guarda una en el popup.
 
 **Contraseña:**
 1. Activa el módulo en el popup.
@@ -235,9 +237,11 @@ Clases usadas:
 | `wac-chats-back` | Ocultar conversaciones | Flecha de volver (id) |
 | `wac-badge` | Ocultar conversaciones | Contador de chats sin leer |
 | `wac-private-row` | Chats privados | Fila de chat |
-| `wac-private-chat` | Chats privados | Chat oculto (más claro) |
+| `wac-private-chat` | Chats privados | Chat oculto |
 | `wac-private-unlocked` | Chats privados | Chat desbloqueado en esta sesión |
-| `wac-private-toggle` | Chats privados | Botón Ocultar / Mostrar |
+| `wac-private-number` | Chats privados | Nombre de número, con parte tapada |
+| `wac-private-menu-item` | Chats privados | Opción dentro del menú del chat |
+| `wac-private-dark` | Chats privados | Cuadro de contraseña en tema oscuro |
 | `wac-private-dialog` | Chats privados | Cuadro de contraseña (id) |
 
 ---
@@ -286,7 +290,7 @@ Clases usadas:
 |---|---|
 | El popup no muestra los módulos | Recarga la extensión en `about:debugging`. |
 | Aviso "Falta el permiso" | Pulsa **Permitir acceso** en el popup y recarga WhatsApp Web. |
-| No aparece el botón **Ocultar** en los chats | Activa "Ocultar ciertos chats", recarga la pestaña. Abre la consola (F12) y pega: `[document.querySelectorAll("#pane-side span[title]").length, document.querySelectorAll('#pane-side [role="listitem"]').length]`. Si sale `[0, 0]`, WhatsApp cambió la estructura. |
+| No aparece **Ocultar chat** en el menú del chat | Activa "Ocultar ciertos chats" y recarga la pestaña. Pon el puntero sobre el chat y abre su menú con la flecha (˅). Si sigue sin salir, WhatsApp cambió la estructura del menú. |
 | No aparece el botón de ocultar conversaciones | Revisa que el módulo esté activo. Recarga la página. |
 | Los cambios no se ven | Recarga la pestaña de WhatsApp Web. |
 | Error en la consola: "Falló el módulo …" | Copia el mensaje completo. Indica qué módulo falla. |

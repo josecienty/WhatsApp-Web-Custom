@@ -27,7 +27,7 @@ WAC.settings = (() => {
     {
       id: "private-chats",
       name: "Ocultar ciertos chats",
-      help: "Añade un botón Ocultar en cada chat. Pide contraseña al abrirlo.",
+      help: "Añade Ocultar chat al menú del chat. Pide contraseña para ocultar y abrir.",
       default: false
     }
   ];
