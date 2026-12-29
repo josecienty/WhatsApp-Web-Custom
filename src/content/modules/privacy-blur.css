@@ -1,0 +1,9 @@
+/* Solo clase nueva wac-blur-row: con el módulo apagado no cambia nada. */
+.wac-blur-row {
+  filter: blur(6px);
+}
+
+.wac-blur-row:hover,
+.wac-blur-row:focus-within {
+  filter: none;
+}

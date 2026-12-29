@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>WhatsApp Custom</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>WhatsApp Custom</h1>
+  <div id="permission" hidden>
+    <p>Falta el permiso para actuar en WhatsApp Web.</p>
+    <button id="grant" type="button">Permitir acceso</button>
+  </div>
+  <ul id="modules"></ul>
+  <div id="password-box" hidden>
+    <p><small>Contraseña para abrir chats ocultos.</small></p>
+    <input id="password" type="password" placeholder="Nueva contraseña" aria-label="Contraseña">
+    <button id="save-password" type="button">Guardar contraseña</button>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <script src="../src/shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

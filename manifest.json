@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "WA 100ty Custom",
+  "version": "0.1.0",
+  "description": "Personaliza la interfaz de WhatsApp Web.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "whatsapp-custom@arguello.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "background": {
+    "scripts": ["src/shared/settings.js", "src/background/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "css": [
+        "src/content/modules/privacy-blur.css",
+        "src/content/modules/hide-menus.css",
+        "src/content/modules/hide-chats.css",
+        "src/content/modules/private-chats.css"
+      ],
+      "js": [
+        "src/shared/settings.js",
+        "src/content/core/registry.js",
+        "src/content/modules/hide-chats.js",
+        "src/content/modules/hide-menus.js",
+        "src/content/modules/privacy-blur.js",
+        "src/content/modules/private-chats.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "WhatsApp Custom",
+    "default_popup": "popup/popup.html"
+  },
+  "commands": {
+    "toggle-privacy-blur": {
+      "suggested_key": { "default": "Alt+Shift+B" },
+      "description": "Activar o desactivar el desenfoque de privacidad"
+    }
+  }
+}

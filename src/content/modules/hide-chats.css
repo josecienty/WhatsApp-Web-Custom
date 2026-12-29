@@ -1,0 +1,64 @@
+/* Solo clases nuevas wac-*: con el módulo apagado no cambia ningún estilo. */
+html[data-wac-hide-chats][data-wac-chats-hidden] .wac-chats-panel,
+html[data-wac-hide-chats][data-wac-chats-hidden] .wac-chats-extra {
+  display: none !important;
+}
+
+#wac-hide-chats,
+#wac-chats-back {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.wac-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #0b6e55;
+  color: #fff;
+  font: 600 11px/16px system-ui, sans-serif;
+  text-align: center;
+}
+
+.wac-badge[hidden] {
+  display: none;
+}
+
+/* Móvil: la lista ocupa toda la pantalla y el chat abierto se oculta. */
+@media (max-width: 768px) {
+  html[data-wac-hide-chats]:not([data-wac-chats-hidden]) .wac-chats-panel {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    z-index: 1000;
+    background: Canvas;
+  }
+
+  html[data-wac-hide-chats][data-wac-chat-open] .wac-chats-panel {
+    display: none !important;
+  }
+
+  html[data-wac-hide-chats][data-wac-chat-closed] .wac-chat-main {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  #wac-chats-back {
+    display: none;
+  }
+}

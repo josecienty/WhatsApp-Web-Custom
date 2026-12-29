@@ -1,0 +1,4 @@
+/* Solo clase nueva wac-hidden-menu: con el módulo apagado no cambia nada. */
+.wac-hidden-menu {
+  display: none !important;
+}
