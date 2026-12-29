@@ -17,7 +17,7 @@ WAC.registry = (() => {
     try {
       custom.get(id)?.[enabled ? "enable" : "disable"]?.();
     } catch (error) {
-      console.error(`[WhatsApp Custom] Falló el módulo ${id}:`, error);
+      console.error(`[100ty WA Custom] Falló el módulo ${id}:`, error);
     }
   }
 

@@ -1,4 +1,4 @@
-# WA 100ty Custom
+# 100ty WA Custom
 
 Extensión para Firefox que cambia la interfaz de WhatsApp Web. Cada función es un **módulo**. Todos vienen apagados. Tú decides cuáles activar desde el popup.
 
@@ -295,7 +295,7 @@ Clases usadas:
 | Los cambios no se ven | Recarga la pestaña de WhatsApp Web. |
 | Error en la consola: "Falló el módulo …" | Copia el mensaje completo. Indica qué módulo falla. |
 
-Para ver los errores: **F12** > pestaña **Consola**. Filtra por `WhatsApp Custom`.
+Para ver los errores: **F12** > pestaña **Consola**. Filtra por `100ty WA Custom`.
 
 ---
 

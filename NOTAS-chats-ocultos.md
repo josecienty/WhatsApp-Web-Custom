@@ -46,7 +46,7 @@ En la consola de WhatsApp Web (F12):
 - Filas de la lista: `document.querySelectorAll('#pane-side span[title]').length`
 - Menú visible: `document.querySelectorAll('[role="menu"] [role="menuitem"]').length`
 - Elemento de la fila oculta: `document.querySelector('.wac-private-chat')`
-- Errores: buscar `[WhatsApp Custom]` en la consola.
+- Errores: buscar `[100ty WA Custom]` en la consola.
 
 ## Siguiente paso sugerido
 

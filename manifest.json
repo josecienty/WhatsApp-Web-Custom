@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "WA 100ty Custom",
+  "name": "100ty WA Custom",
   "version": "0.1.0",
   "description": "Personaliza la interfaz de WhatsApp Web.",
   "browser_specific_settings": {
@@ -9,6 +9,11 @@
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
     }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "512": "icons/icon-512.png"
   },
   "permissions": ["storage"],
   "host_permissions": ["https://web.whatsapp.com/*"],
@@ -37,7 +42,8 @@
     }
   ],
   "action": {
-    "default_title": "WhatsApp Custom",
+    "default_title": "100ty WA Custom",
+    "default_icon": "icons/icon-48.png",
     "default_popup": "popup/popup.html"
   },
   "commands": {

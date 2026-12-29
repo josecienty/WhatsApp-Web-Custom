@@ -8,6 +8,6 @@
       WAC.registry.apply(id, enabled);
     }
   } catch (error) {
-    console.error("[WhatsApp Custom] No se pudo iniciar:", error);
+    console.error("[100ty WA Custom] No se pudo iniciar:", error);
   }
 })();
